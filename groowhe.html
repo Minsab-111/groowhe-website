@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Groowhe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+
+/* BODY */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #000;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+    position: fixed;
+    width: 100%;
+    padding: 20px;
+    backdrop-filter: blur(12px);
+    background: rgba(0,0,0,0.6);
+    z-index: 10;
+    font-weight: 600;
+}
+
+/* HERO EFFECT */
+.hero h1 {
+    font-size: 55px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #fff, #888, #fff);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+    0% {background-position: 0%;}
+    100% {background-position: 200%;}
+}
+
+/* SECTION */
+section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* BUTTON */
+.btn {
+    padding: 12px 28px;
+    background: #fff;
+    color: black;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.btn:hover {
+    transform: scale(1.08);
+}
+
+/* GRID */
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 25px;
+    margin: 15px;
+    border-radius: 15px;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.1);
+    width: 260px;
+    text-align: center;
+}
+
+/* TESTIMONIAL IMAGE */
+.user-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+    border: 2px solid white;
+}
+
+/* GLASS BOX */
+.glass-box {
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 40px;
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+/* FORM */
+input, textarea {
+    width: 260px;
+    padding: 12px;
+    margin: 10px;
+    border-radius: 6px;
+    border: none;
+}
+
+/* SCROLL */
+.fade {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 1s;
+}
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 3D */
+#three-container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* ✅ MOBILE FIX */
+@media(max-width:768px){
+
+    .hero h1 {
+        font-size: 32px;
+        text-align: center;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    .card {
+        width: 90%;
+    }
+
+    input, textarea {
+        width: 90%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>Groowhe</nav>
+
+<div id="three-container"></div>
+
+<!-- HERO -->
+<section class="hero fade">
+    <h1>Grow Your Income</h1>
+    <p>Premium digital job opportunities</p>
+</section>
+
+<!-- FEATURES -->
+<section class="fade">
+    <h2>Why Choose Us</h2>
+    <div class="grid">
+        <div class="card">Beginner Friendly</div>
+        <div class="card">Flexible Work</div>
+        <div class="card">Trusted System</div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="fade">
+    <h2>What People Say 💬</h2>
+    <div class="grid">
+
+        <div class="card">
+            <img src="images/user1.jpg" class="user-img">
+            <p>Earned ₹20K in first month</p>
+            <strong>- Mrs.Afeeda.K</strong>
+        </div>
+
+        <div class="card">
+            <img src="images/user2.jpg" class="user-img">
+            <p>Simple system and beginner friendly</p>
+            <strong>- Mrs.Jimin Chacko</strong>
+        </div>
+
+        <div class="card">
+            <img src="images/user3.jpg" class="user-img">
+            <p>Reliable online earning opportunity found</p>
+            <strong>- Ms.Amritha Sabu</strong>
+        </div>
+
+        <div class="card">
+            <img src="images/user4.jpg" class="user-img">
+            <p>Quick to start and easy process</p>
+            <strong>- Mrs.Sindhu.V</strong>
+        </div>
+
+    </div>
+</section>
+
+<!-- REGISTER -->
+<section class="fade">
+    <div class="glass-box">
+        <h2>Register Now</h2>
+
+        <input type="text" id="name" placeholder="Your Name"><br>
+        <input type="email" id="email" placeholder="Your Email"><br>
+        <input type="text" id="phone" placeholder="Your Phone"><br>
+        <textarea id="message" placeholder="Your Message"></textarea><br>
+
+        <button class="btn" onclick="send()">Submit</button>
+    </div>
+</section>
+
+<!-- WHATSAPP -->
+<section class="fade">
+    <div class="glass-box">
+        <h2>Need Quick Response?</h2>
+        <button class="btn" onclick="openWhatsApp()">Chat Now</button>
+    </div>
+</section>
+
+<script>
+
+/* EMAIL */
+(function(){
+    emailjs.init("CHp_HmmdhAet1jeDW");
+})();
+
+function send() {
+    let params = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        message: document.getElementById("message").value
+    };
+
+    emailjs.send("service_minsab", "template_yfc94kf", params)
+    .then(() => alert("Submitted ✅"))
+    .catch(() => alert("Error ❌"));
+}
+
+/* WHATSAPP */
+function openWhatsApp() {
+    window.open("https://wa.me/917558873696?text=I%20want%20to%20know%20more%20about%20your%20job", "_blank");
+}
+
+/* SCROLL */
+window.addEventListener("scroll", () => {
+    document.querySelectorAll(".fade").forEach(el => {
+        let top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 50) {
+            el.classList.add("show");
+        }
+    });
+});
+
+/* ===== 3D RESPONSIVE FIX ===== */
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias:true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(window.devicePixelRatio);
+
+document.getElementById("three-container").appendChild(renderer.domElement);
+
+/* CORE */
+const core = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1,1),
+    new THREE.MeshStandardMaterial({ color:0xffffff, wireframe:true })
+);
+scene.add(core);
+
+/* RINGS */
+let rings = [];
+
+for(let i=0;i<3;i++){
+    let ring = new THREE.Mesh(
+        new THREE.TorusGeometry(2+i*0.6,0.03,16,100),
+        new THREE.MeshStandardMaterial({ color:0xffffff })
+    );
+    ring.rotation.x = Math.random()*Math.PI;
+    scene.add(ring);
+    rings.push(ring);
+}
+
+/* LIGHT */
+const light = new THREE.PointLight(0xffffff,1.5);
+light.position.set(5,5,5);
+scene.add(light);
+
+/* 📱 MOBILE SCALE FIX */
+function adjustForDevice(){
+    if(window.innerWidth < 768){
+        camera.position.z = 7; // zoom out for mobile
+    } else {
+        camera.position.z = 5; // normal for PC
+    }
+}
+adjustForDevice();
+
+/* MOUSE */
+let mouseX=0, mouseY=0;
+
+document.addEventListener("mousemove", e=>{
+    mouseX = (e.clientX/window.innerWidth)*2-1;
+    mouseY = -(e.clientY/window.innerHeight)*2+1;
+});
+
+/* ANIMATION */
+function animate(){
+    requestAnimationFrame(animate);
+
+    core.rotation.x += 0.01;
+    core.rotation.y += 0.01;
+
+    rings.forEach((r,i)=>{
+        r.rotation.z += 0.01 + i*0.005;
+        r.rotation.x += mouseY * 0.02;
+        r.rotation.y += mouseX * 0.02;
+    });
+
+    renderer.render(scene,camera);
+}
+animate();
+
+/* RESPONSIVE */
+window.addEventListener("resize", ()=>{
+    camera.aspect = window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    adjustForDevice();
+});
+
+</script>
+
+</body>
+</html>
